@@ -6,8 +6,8 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: FastAPI + ML Core runtime
-FROM python:3.12-slim
+# Stage 2: FastAPI + ML Core runtime (matches Python 3.14.3 used for requirements.txt & model bundle)
+FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/src
