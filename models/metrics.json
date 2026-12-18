@@ -1,0 +1,83 @@
+{
+  "selected_model": "GradientBoostingRegressor",
+  "selection_criterion": "Highest GroupKFold R2 among tree-based models (RandomForestRegressor, GradientBoostingRegressor, XGBRegressor)",
+  "cv_strategy": "GroupKFold(n_splits=5, group_by='cell_id')",
+  "confidence_level": 0.9,
+  "dataset": {
+    "total_rows": 986,
+    "n_cells": 11,
+    "sources": {
+      "oxford": 518,
+      "nasa_pcoe": 468
+    },
+    "soh_min_pct": 57.69,
+    "soh_max_pct": 100.0,
+    "feature_ranges": {
+      "cycle_progress": {
+        "min": 0.0,
+        "max": 1.025
+      },
+      "discharge_duration_min": {
+        "min": 37.0153,
+        "max": 61.5039
+      },
+      "voltage_mean_v": {
+        "min": 3.4039,
+        "max": 3.7522
+      },
+      "voltage_std_v": {
+        "min": 0.2171,
+        "max": 0.2702
+      },
+      "temp_mean_c": {
+        "min": 30.1027,
+        "max": 41.8116
+      },
+      "temp_peak_c": {
+        "min": 36.3721,
+        "max": 42.9019
+      },
+      "delta_temp_c": {
+        "min": 0.8363,
+        "max": 17.655
+      },
+      "voltage_slope": {
+        "min": -0.7577,
+        "max": -0.1187
+      }
+    }
+  },
+  "benchmarks": {
+    "Ridge": {
+      "mae": 1.1161,
+      "rmse": 1.5907,
+      "r2": 0.9719,
+      "is_tree_model": false
+    },
+    "RandomForestRegressor": {
+      "mae": 1.643,
+      "rmse": 2.6084,
+      "r2": 0.9245,
+      "is_tree_model": true
+    },
+    "GradientBoostingRegressor": {
+      "mae": 1.6404,
+      "rmse": 2.4697,
+      "r2": 0.9323,
+      "is_tree_model": true
+    },
+    "XGBRegressor": {
+      "mae": 1.8524,
+      "rmse": 2.6737,
+      "r2": 0.9206,
+      "is_tree_model": true
+    }
+  },
+  "conformal_evaluation": {
+    "confidence_level": 0.9,
+    "empirical_coverage": 0.8905,
+    "mean_interval_width": 9.7902,
+    "n_outer_splits": 5
+  },
+  "trained_at_utc": "2026-12-13T21:39:35.723676+00:00"
+}
